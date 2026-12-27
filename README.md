@@ -104,3 +104,7 @@ The later-date example files are synthetic and dated October 22, 2026. The marke
 [MIT](LICENSE). The license covers this project's code only. Third-party filings, statistics and market prices keep their own rights; no provider-data redistribution permission is claimed.
 
 Part of [Rahil Bhavan's projects](https://github.com/RahilBhavan).
+
+## December 21 synthetic sensitivity
+
+Run `python -m credit_curve.compare_dates` after restoration. Both columns use the same illustrative prices, volatilities and government rates from `data/scenarios/later-date`. Only the valuation date and STRC payment frequency change. The December scenario uses 365 equal reinvestment periods as an approximation to daily record dates. Actual payments can bunch on business days. The [October 28 amendment](https://www.sec.gov/Archives/edgar/data/1050446/000119312526437776/mstr-20261028.htm) and the [December rate notice](https://www.sec.gov/Archives/edgar/data/1050446/000119312526462151/mstr-20261116.htm) support the frequency change and unchanged annual rate. Other terms remain frozen. This exercise cannot measure market returns or establish a December ranking.
