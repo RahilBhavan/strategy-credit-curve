@@ -81,8 +81,11 @@ def build(inputs=None):
     b = benchmarks(inputs["rates"])
     mstr = market_inputs.quote(inputs, "MSTR")
     rows = instruments()
+    daily = inputs.get("scenario_daily_strc", False)
     for row in rows:
         tk = row["ticker"]
+        if tk == "STRC" and daily:
+            row["payments_per_year"] = 365
         q = market_inputs.quote(inputs, tk)
         row['price'] = q['price']
         row['price_source'] = q['source']
@@ -128,7 +131,7 @@ def build(inputs=None):
         1e4 * (preferred.effective_annual(8.0, strk["price"] - v, 4) - strk["benchmark_effective"])
         for v in opt["values"].values())[::len(opt["values"]) - 1]
     return {"as_of": inputs["valuation_date"], "market_inputs": market_inputs.provenance(inputs), "kind": "heterogeneous_perpetual_comparison_not_credit_term_structure",
-            "daily_dividend_amendment": "pending Oct 28 vote; not enacted in the 2026-10-21 terms snapshot", "mstr": mstr, "benchmarks": {k: v for k, v in b.items() if k != "curve"},
+            "daily_dividend_amendment": ("STRC daily record dates, equal daily reinvestment approximation" if daily else "pending Oct 28 vote; not enacted in the 2026-10-21 terms snapshot"), "mstr": mstr, "benchmarks": {k: v for k, v in b.items() if k != "curve"},
             "rows": rows, "strd": strd_discount(rows)}
 
 
